@@ -26,6 +26,13 @@ class Client
     protected $zipcode;
 
     /**
+     * Cliente HTTP.
+     *
+     * @var \GuzzleHttp\ClientInterface
+     */
+    protected $http;
+
+    /**
      * Cria uma nova instância da classe Client.
      *
      * @param \GuzzleHttp\ClientInterface|null  $http
@@ -33,9 +40,9 @@ class Client
      * @param \FlyingLuscas\Correios\Contracts\ZipCodeInterface|null $zipcode
      */
     public function __construct(
-        ClientInterface $http = null,
-        FreightInterface $freight = null,
-        ZipCodeInterface $zipcode = null
+        ?ClientInterface $http = null,
+        ?FreightInterface $freight = null,
+        ?ZipCodeInterface $zipcode = null
     ) {
         $this->http = $http ?: new HttpClient;
         $this->freight = $freight ?: new Freight($this->http);

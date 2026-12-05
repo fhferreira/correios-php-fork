@@ -1,8 +1,7 @@
 # Correios PHP SDK
 
 [![Latest Version on Packagist][ico-version]][link-packagist]
-[![CircleCI][icon-circleci]][link-circleci]
-[![Codecov][icon-codecov]][link-codecov]
+[![tests](https://github.com/fhferreira/correios-php-fork/actions/workflows/tests.yml/badge.svg)](https://github.com/fhferreira/correios-php-fork/actions/workflows/tests.yml)
 [![Software License][ico-license]](LICENSE.md)
 [![Total Downloads][ico-downloads]][link-downloads]
 
@@ -14,6 +13,8 @@ Uma maneira fácil de interagir com as principais funcionalidades dos [Correios]
 - [Calcular Preços e Prazos](#calcular-preços-e-prazos)
 
 ## Instalação
+
+Requer PHP 7.1 ou mais novo (testado do 7.3 ao 8.4, sem nenhum aviso de deprecated no 8.4) e a extensão `soap`.
 
 Via Composer
 
@@ -128,11 +129,7 @@ A Licença MIT (MIT). Consulte o [arquivo de licença](LICENSE.md) para obter ma
 [ico-version]: https://img.shields.io/packagist/v/flyingluscas/correios-php.svg?style=flat-square
 [ico-license]: https://img.shields.io/badge/license-MIT-brightgreen.svg?style=flat-square
 [ico-downloads]: https://img.shields.io/packagist/dt/flyingluscas/correios-php.svg?style=flat-square
-[icon-circleci]: https://img.shields.io/circleci/project/github/flyingluscas/correios-php.svg?style=flat-square
-[icon-codecov]: https://img.shields.io/codecov/c/github/flyingluscas/correios-php.svg?style=flat-square
 
-[link-circleci]: https://circleci.com/gh/flyingluscas/correios-php
-[link-codecov]: https://codecov.io/gh/flyingluscas/correios-php
 [link-packagist]: https://packagist.org/packages/flyingluscas/correios-php
 [link-downloads]: https://packagist.org/packages/flyingluscas/correios-php
 [link-author]: https://github.com/flyingluscas
