@@ -21,7 +21,7 @@ As versões deste fork (`v1.0`, `v1.0.1`, `v1.1.0`) seguem a numeração própri
 ### Dev
 - PHPUnit 9.6 e PHP_CodeSniffer 3.7; testes do projeto original trazidos para o fork e adaptados (HTTP falso com o `MockHandler` do Guzzle, sem rede), mais os campos que o fork adicionou (`useDeliveryAlert()`, `delivery_*`, `*_price`).
 - `NoDeprecationTest`: roda o SDK num PHP novo em que qualquer deprecated, notice ou warning vira exceção antes do autoloader; falha na `v1.0.1`.
-- GitHub Actions (`.github/workflows/tests.yml`): PHPUnit no PHP 7.3 a 8.4 (e Guzzle 6.5 no 7.4), `php -l` no 7.1 e 7.2, PSR-2. O CircleCI (`.circleci/config.yml`, PHP 5.6 a 7.4, sem execuções neste repositório) foi removido.
+- GitHub Actions (`.github/workflows/tests.yml`): PHPUnit no PHP 7.3 a 8.4 com Guzzle 7, `php -l` no 7.1 e 7.2, PSR-2. O CircleCI (`.circleci/config.yml`, PHP 5.6 a 7.4, sem execuções neste repositório) foi removido.
 
 ## v2.4.0 - 2020-11-01
 

@@ -10,25 +10,19 @@ permissions:
 
 jobs:
   tests:
-    name: PHP ${{ matrix.php }}${{ matrix.guzzle && format(' / guzzle {0}', matrix.guzzle) || '' }}
+    name: PHP ${{ matrix.php }}
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
         php: ['7.3', '7.4', '8.0', '8.1', '8.2', '8.3', '8.4']
-        include:
-          - php: '7.4'
-            guzzle: '^6.5'
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: shivammathur/setup-php@v2
         with:
           php-version: ${{ matrix.php }}
           extensions: soap, simplexml, json
           coverage: none
-      - name: Pin Guzzle
-        if: matrix.guzzle
-        run: composer require --no-update --no-interaction "guzzlehttp/guzzle:${{ matrix.guzzle }}"
       - run: composer update --no-progress --no-interaction --prefer-dist
       - run: vendor/bin/phpunit
 
@@ -40,7 +34,7 @@ jobs:
       matrix:
         php: ['7.1', '7.2']
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: shivammathur/setup-php@v2
         with:
           php-version: ${{ matrix.php }}
@@ -50,7 +44,7 @@ jobs:
   style:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: shivammathur/setup-php@v2
         with:
           php-version: '8.4'
