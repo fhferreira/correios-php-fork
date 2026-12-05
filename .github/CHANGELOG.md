@@ -4,6 +4,25 @@ Todas as mudanças importantes em `correios-php` serão documentadas neste arqui
 
 Atualizações devem seguir os princípios de [Keep a CHANGELOG](http://keepachangelog.com/).
 
+## v1.1.0 (fhferreira/correios-php-fork) - não lançada
+
+As versões deste fork (`v1.0`, `v1.0.1`, `v1.1.0`) seguem a numeração própria do pacote `fhferreira/correios-php-fork`. As seções abaixo desta são do projeto original `flyingluscas/correios-php`.
+
+### Fixed
+- Nenhum aviso de `E_DEPRECATED` no PHP 8.1 a 8.4:
+  - `Client::__construct()`: os três parâmetros opcionais agora são nullable explícitos (`?ClientInterface $http = null`, `?FreightInterface`, `?ZipCodeInterface`). Antes o PHP 8.4 avisava "Implicitly marking parameter as nullable" ao carregar a classe.
+  - `Client::$http` agora é uma propriedade declarada. Antes o construtor criava uma propriedade dinâmica, o que o PHP 8.2+ avisa.
+  - `Freight::origin()`, `Freight::destination()` e `ZipCode` passavam `null` como substituição para `preg_replace()`/`str_replace()` (aviso no PHP 8.1+). Agora passam `''`, que é o mesmo resultado. Um CEP `null` continua virando `''`.
+
+### Changed
+- PHP mínimo: 7.1 (antes `~5.6|~7.0`), por causa da sintaxe `?Tipo`. Quem está no PHP 5.6 ou 7.0 continua recebendo a `v1.0.1` do Composer.
+- Nenhuma mudança de comportamento ou de API pública.
+
+### Dev
+- PHPUnit 9.6 e PHP_CodeSniffer 3.7; testes do projeto original trazidos para o fork e adaptados (HTTP falso com o `MockHandler` do Guzzle, sem rede), mais os campos que o fork adicionou (`useDeliveryAlert()`, `delivery_*`, `*_price`).
+- `NoDeprecationTest`: roda o SDK num PHP novo em que qualquer deprecated, notice ou warning vira exceção antes do autoloader; falha na `v1.0.1`.
+- GitHub Actions (`.github/workflows/tests.yml`): PHPUnit no PHP 7.3 a 8.4 (e Guzzle 6.5 no 7.4), `php -l` no 7.1 e 7.2, PSR-2. O CircleCI (`.circleci/config.yml`, PHP 5.6 a 7.4, sem execuções neste repositório) foi removido.
+
 ## v2.4.0 - 2020-11-01
 
 ### Changed

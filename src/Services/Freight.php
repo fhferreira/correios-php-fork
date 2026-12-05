@@ -104,7 +104,7 @@ class Freight implements FreightInterface
      */
     public function origin($zipCode)
     {
-        $this->payload['sCepOrigem'] = preg_replace('/[^0-9]/', null, $zipCode);
+        $this->payload['sCepOrigem'] = preg_replace('/[^0-9]/', '', $zipCode ?? '');
 
         return $this;
     }
@@ -118,7 +118,7 @@ class Freight implements FreightInterface
      */
     public function destination($zipCode)
     {
-        $this->payload['sCepDestino'] = preg_replace('/[^0-9]/', null, $zipCode);
+        $this->payload['sCepDestino'] = preg_replace('/[^0-9]/', '', $zipCode ?? '');
 
         return $this;
     }

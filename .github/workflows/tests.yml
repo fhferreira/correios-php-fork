@@ -1,0 +1,60 @@
+name: tests
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: PHP ${{ matrix.php }}${{ matrix.guzzle && format(' / guzzle {0}', matrix.guzzle) || '' }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['7.3', '7.4', '8.0', '8.1', '8.2', '8.3', '8.4']
+        include:
+          - php: '7.4'
+            guzzle: '^6.5'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: soap, simplexml, json
+          coverage: none
+      - name: Pin Guzzle
+        if: matrix.guzzle
+        run: composer require --no-update --no-interaction "guzzlehttp/guzzle:${{ matrix.guzzle }}"
+      - run: composer update --no-progress --no-interaction --prefer-dist
+      - run: vendor/bin/phpunit
+
+  # PHPUnit 9 needs PHP 7.3; on 7.1 and 7.2 (still allowed by composer.json) check the syntax.
+  lint-old-php:
+    name: php -l on PHP ${{ matrix.php }}
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        php: ['7.1', '7.2']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+      - run: find src -name '*.php' -print0 | xargs -0 -n1 php -l
+
+  style:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: soap
+          coverage: none
+      - run: composer update --no-progress --no-interaction --prefer-dist
+      - run: vendor/bin/phpcs -p --standard=PSR2 src
